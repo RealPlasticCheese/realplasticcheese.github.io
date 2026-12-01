@@ -1,0 +1,41 @@
+.organiser-figure {
+    margin: 0;
+}
+
+.organiser-figure a,
+.organiser-figure img {
+    display: block;
+}
+
+.organiser-figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+}
+
+.organiser-figure figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.organiser-section {
+    margin-block: clamp(48px, 7vw, 88px);
+}
+
+.organiser-copy {
+    max-width: 66ch;
+}
+
+.organiser-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 24px;
+}
+
+@media (max-width: 680px) {
+    .organiser-grid {
+        grid-template-columns: 1fr;
+    }
+}

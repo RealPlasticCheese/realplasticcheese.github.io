@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G1C3TXDKX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-4G1C3TXDKX');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Organise Claude Code sessions on a kanban board with tags, notes, transcript search, and reports. Download for Windows or Linux.">
+    <title>Claude Session Organiser | plasticcheese</title>
+    <link rel="canonical" href="https://plasticcheese.com/claudesessionorganiser/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+        <a class="brand" href="/home/" aria-label="plasticcheese home">
+            <img src="/plasticcheese.jpg" alt="" width="90" height="84">
+            <span class="brand-name">plasticcheese</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/home/">All projects</a>
+        </nav>
+    </header>
+
+    <main id="main" class="shell">
+        <section class="intro" aria-labelledby="product-title">
+            <p class="eyebrow">Windows &amp; Linux · Claude Code</p>
+            <h1 id="product-title">Claude Session Organiser</h1>
+            <p class="lead">Turn your Claude Code sessions into a kanban board. Drag cards between columns, add tags and notes, and find the conversation you need when you come back to a task.</p>
+            <div class="intro-actions">
+                <a class="button" href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser/releases">Get downloads</a>
+                <a href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser">Source on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <figure class="organiser-figure">
+            <a href="demo-board.png">
+                <img src="demo-board.png" width="1440" height="900"
+                     alt="Demo board for a photo-sharing app, with tagged session cards arranged in Backlog, To do, In progress, Follow up, and Done.">
+            </a>
+            <figcaption>The demo board shows sessions and notes for a sample photo-sharing project.</figcaption>
+        </figure>
+
+        <section class="organiser-section" aria-labelledby="conversations-title">
+            <h2 id="conversations-title">Find and review conversations</h2>
+            <p class="organiser-copy">Search across transcripts for a phrase or file name. Open a report to read prompts and replies together, then copy an exchange or pull it into a card's notes.</p>
+            <div class="organiser-grid">
+                <figure class="organiser-figure">
+                    <a href="demo-search.png">
+                        <img src="demo-search.png" width="836" height="719" loading="lazy"
+                             alt="Find in files dialog showing the word idempotency highlighted across several demo session transcripts.">
+                    </a>
+                    <figcaption>Find in files shows where a phrase appeared across sessions.</figcaption>
+                </figure>
+                <figure class="organiser-figure">
+                    <a href="demo-report.png">
+                        <img src="demo-report.png" width="1200" height="850" loading="lazy"
+                             alt="Report showing the prompts and replies from a demo session about rotating photo thumbnails.">
+                    </a>
+                    <figcaption>A session report keeps prompts and replies together.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="organiser-section" aria-labelledby="install-title">
+            <h2 id="install-title">Install and run</h2>
+            <div class="organiser-grid">
+                <div>
+                    <h3>Windows x64</h3>
+                    <p>Run the installer or extract the portable ZIP and open <code>SessionOrganiser.exe</code>. Requires Windows 10 or 11 and the WebView2 Runtime.</p>
+                </div>
+                <div>
+                    <h3>Linux x64</h3>
+                    <p>Install the Ubuntu or Debian <code>.deb</code>, then run <code>session-organiser --serve</code> to open the board in your default browser. Press <kbd>Ctrl+C</kbd> in the terminal to stop it.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer shell">
+        <p>Made by Frank Tzanabetis with some help from GPT Codex.</p>
+        <a href="/home/">All projects <span aria-hidden="true">→</span></a>
+    </footer>
+</body>
+</html>
