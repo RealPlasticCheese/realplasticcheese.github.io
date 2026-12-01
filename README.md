@@ -8,6 +8,7 @@ domain in `CNAME`. There is no application build or dependency installation.
 - `/`: the original image landing page. Its image links to `/home/`.
 - `/home/`: the project directory with TinyTracker, KMSwitcher, Security Camera
   Viewer, TUNNELBASH, Frank's profile, and GitHub.
+- `/claudesessionorganiser/`: downloads and demo screenshots for Claude Session Organiser.
 - `/kmswitcher/`: the KMSwitcher feature overview, compatibility, and setup introduction.
 - `/kmswitcher/flash/`: the quick-start guide with USB flashing, hardware photos, pairing instructions, and Companion downloads.
 - `/securitycameraviewer/`: the Security Camera Viewer overview, recording and
