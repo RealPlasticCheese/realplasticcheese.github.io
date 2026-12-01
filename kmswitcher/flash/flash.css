@@ -40,6 +40,7 @@
 .photo-step { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); }
 .hardware-examples { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 .download-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.download-options[hidden] { display: none; }
 .hardware-figure { margin: 0; }
 .hardware-figure img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 .hardware-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }

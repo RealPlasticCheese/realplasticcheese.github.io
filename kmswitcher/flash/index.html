@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="flash.css">
     <script src="vendor/js-md5-0.8.3.js" defer></script>
     <script src="flash.js" type="module"></script>
+    <script src="companion-downloads.js" type="module"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -166,26 +167,26 @@
         <section class="flash-panel" id="companion">
             <h2>7. Install the optional Companion</h2>
             <p>Keyboard switching already works after pairing. For screen-edge switching and clipboard sharing, run the Companion on each participating computer. Open <strong>Settings → Desk layout</strong>, arrange your screens, save the layout, and enable automatic switching.</p>
-            <div class="download-options">
+            <div class="download-options" id="companion-downloads" hidden>
                 <div>
                     <h3>Windows x64</h3>
                     <ul>
-                        <li><a href="https://github.com/RealPlasticCheese/KMSwitcher/releases/download/v0.2.0/KMSwitcher-Companion-0.2.0-windows-x64-setup.exe">Windows installer (.exe)</a></li>
-                        <li><a href="https://github.com/RealPlasticCheese/KMSwitcher/releases/download/v0.2.0/KMSwitcher-Companion-0.2.0-windows-x64-portable.zip">Windows portable ZIP</a></li>
+                        <li><a data-companion-download="windows-installer">Windows installer (.exe)</a></li>
+                        <li><a data-companion-download="windows-portable">Windows portable ZIP</a></li>
                     </ul>
                     <p>For the portable version, extract the ZIP and open <code>kmswitcher-gui.exe</code>.</p>
                 </div>
                 <div>
                     <h3>Linux x64</h3>
                     <ul>
-                        <li><a href="https://github.com/RealPlasticCheese/KMSwitcher/releases/download/v0.2.0/kmswitcher-companion_0.2.0_amd64.deb">Ubuntu, Mint and Debian (.deb)</a></li>
-                        <li><a href="https://github.com/RealPlasticCheese/KMSwitcher/releases/download/v0.2.0/kmswitcher-companion-0.2.0-1.x86_64.rpm">Fedora (.rpm)</a></li>
-                        <li><a href="https://github.com/RealPlasticCheese/KMSwitcher/releases/download/v0.2.0/KMSwitcher-Companion-0.2.0-linux-x64.tar.gz">Linux tar archive (.tar.gz)</a></li>
+                        <li><a data-companion-download="linux-deb">Ubuntu, Mint and Debian (.deb)</a></li>
+                        <li><a data-companion-download="linux-rpm">Fedora (.rpm)</a></li>
+                        <li><a data-companion-download="linux-tar">Linux tar archive (.tar.gz)</a></li>
                     </ul>
-                    <p>For the tar archive, extract it and run <code>sh install.sh</code>. Screen-edge switching requires X11.</p>
+                    <p>For the tar archive, extract it and run <code>sh install.sh</code>.</p>
                 </div>
             </div>
-            <p class="firmware-label">Companion v0.2.0 · <a href="https://github.com/RealPlasticCheese/KMSwitcher/releases">All releases</a></p>
+            <p class="firmware-label"><span id="companion-version"></span><a href="https://github.com/RealPlasticCheese/KMSwitcher/releases/latest">Latest Companion release on GitHub</a></p>
         </section>
     </main>
 
