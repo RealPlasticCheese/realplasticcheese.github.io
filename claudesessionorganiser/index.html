@@ -1,6 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Session Organiser | Manage Claude Code Sessions</title>
+    <meta name="description" content="Organise Claude Code sessions with Recent, day and time filters, tags, transcript search, and reports. Download for Windows or Linux.">
+    <link rel="canonical" href="https://plasticcheese.com/claudesessionorganiser/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="plasticcheese">
+    <meta property="og:title" content="Claude Session Organiser | Manage Claude Code Sessions">
+    <meta property="og:description" content="Keep 10–20 Claude Code sessions moving. See what to revisit next, find past work, and keep notes and files on the board.">
+    <meta property="og:url" content="https://plasticcheese.com/claudesessionorganiser/">
+    <meta property="og:image" content="https://plasticcheese.com/claudesessionorganiser/demo-board.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1440">
+    <meta property="og:image:height" content="760">
+    <meta property="og:image:alt" content="Claude Session Organiser demo board with Recent set to 10 and blue and yellow session badges.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="site.css">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G1C3TXDKX"></script>
     <script>
@@ -10,15 +30,6 @@
 
         gtag('config', 'G-4G1C3TXDKX');
     </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Organise Claude Code sessions on a kanban board with tags, notes, transcript search, and reports. Download for Windows or Linux.">
-    <title>Claude Session Organiser | plasticcheese</title>
-    <link rel="canonical" href="https://plasticcheese.com/claudesessionorganiser/">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="stylesheet" href="/assets/site.css">
-    <link rel="stylesheet" href="site.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,47 +44,104 @@
     </header>
 
     <main id="main" class="shell">
-        <section class="intro" aria-labelledby="product-title">
-            <p class="eyebrow">Windows &amp; Linux · Claude Code</p>
-            <h1 id="product-title">Claude Session Organiser</h1>
-            <p class="lead">Turn your Claude Code sessions into a kanban board. Drag cards between columns, add tags and notes, and find the conversation you need when you come back to a task.</p>
+        <section class="intro organiser-intro" aria-labelledby="product-title">
+            <p class="eyebrow">Claude Session Organiser · Windows &amp; Linux</p>
+            <h1 id="product-title">Juggle 10–20 Claude Code sessions <span>without losing your place</span></h1>
+            <p class="lead">While Claude works in one session, check the next. Recent highlights the session you’ve left the longest on your kanban board, so you can keep a group of sessions moving without tracking the order in your head.</p>
             <div class="intro-actions">
-                <a class="button" href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser/releases">Get downloads</a>
-                <a href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser">Source on GitHub <span aria-hidden="true">↗</span></a>
+                <a class="button" href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser/releases/latest">Get downloads</a>
+                <a href="#recent">See how Recent works</a>
             </div>
         </section>
 
         <figure class="organiser-figure">
-            <a href="demo-board.png">
-                <img src="demo-board.png" width="1440" height="900"
-                     alt="Demo board for a photo-sharing app, with tagged session cards arranged in Backlog, To do, In progress, Follow up, and Done.">
+            <a href="demo-board.png" aria-label="View the full-size demo board">
+                <img src="demo-board.png" width="1440" height="760" fetchpriority="high"
+                     alt="Demo kanban board with Recent set to 10, a blue most-recent session, and a yellow least-recent session.">
             </a>
-            <figcaption>The demo board shows sessions and notes for a sample photo-sharing project.</figcaption>
+            <figcaption>On this demo board, blue marks the session you last resumed. Yellow shows the next one to revisit.</figcaption>
         </figure>
 
-        <section class="organiser-section" aria-labelledby="conversations-title">
-            <h2 id="conversations-title">Find and review conversations</h2>
-            <p class="organiser-copy">Search across transcripts for a phrase or file name. Open a report to read prompts and replies together, then copy an exchange or pull it into a card's notes.</p>
+        <section id="recent" class="organiser-section" aria-labelledby="recent-title">
+            <h2 id="recent-title">Pick the next session at a glance</h2>
+            <ol class="organiser-steps">
+                <li>
+                    <h3>Choose your group</h3>
+                    <p>Set your <strong>Recent</strong> shortcuts to 10 and 20, or whatever fits your workload. Add a tag filter to focus on one stream of work.</p>
+                </li>
+                <li>
+                    <h3>Resume the highlighted card</h3>
+                    <p>Click its title to reopen the session in VS Code. Its badge becomes <code>&lt;1/&gt;</code> and the highlight moves to the least recently resumed card still in view.</p>
+                </li>
+                <li>
+                    <h3>Keep moving while Claude works</h3>
+                    <p>Send your next prompt, then check the next highlighted card. Right-click a tag to park a card that’s waiting on someone and skip it in the rotation.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="organiser-section" aria-labelledby="filters-title">
+            <h2 id="filters-title">Find what you worked on today, yesterday, or earlier</h2>
             <div class="organiser-grid">
-                <figure class="organiser-figure">
-                    <a href="demo-search.png">
-                        <img src="demo-search.png" width="836" height="719" loading="lazy"
-                             alt="Find in files dialog showing the word idempotency highlighted across several demo session transcripts.">
-                    </a>
-                    <figcaption>Find in files shows where a phrase appeared across sessions.</figcaption>
-                </figure>
-                <figure class="organiser-figure">
-                    <a href="demo-report.png">
-                        <img src="demo-report.png" width="1200" height="850" loading="lazy"
-                             alt="Report showing the prompts and replies from a demo session about rotating photo thumbnails.">
-                    </a>
-                    <figcaption>A session report keeps prompts and replies together.</figcaption>
-                </figure>
+                <div>
+                    <h3>Start with a day or time</h3>
+                    <p>Pick <strong>Today</strong>, <strong>Yesterday</strong>, a weekday, or <strong>Older</strong>. Use time windows to narrow down today’s work. Live counts show what each filter would bring into view.</p>
+                </div>
+                <div>
+                    <h3>Narrow it with tags and board search</h3>
+                    <p>Include or exclude tags for a project, topic, or status. Search for a ticket number or a few words from the title or notes. Board search also finds session IDs, branch names, and worktree names.</p>
+                </div>
             </div>
+        </section>
+
+        <section class="organiser-section" aria-labelledby="conversations-title">
+            <h2 id="conversations-title">Search conversations and report on your work</h2>
+            <div class="organiser-grid">
+                <div>
+                    <h3>Find in files</h3>
+                    <p>Search inside prompts, replies, and tool records for a phrase, filename, or regex. Limit the search by date, open a match at the exact line in VS Code, or bring every matching session onto the board.</p>
+                    <figure class="organiser-figure">
+                        <a href="demo-search.png" aria-label="View the full-size transcript search screenshot">
+                            <img src="demo-search.png" width="836" height="719" loading="lazy" decoding="async"
+                                 alt="Find in files results for idempotency, grouped by Claude Code session with line numbers and highlighted matches.">
+                        </a>
+                    </figure>
+                </div>
+                <div>
+                    <h3>Reports</h3>
+                    <p>Review one session or the cards your filters show. Expand prompts and replies, copy a stand-up outline with statuses and checklists, or export the report as Markdown.</p>
+                    <figure class="organiser-figure">
+                        <a href="demo-report.png" aria-label="View the full-size session report screenshot">
+                            <img src="demo-report.png" width="1200" height="850" loading="lazy" decoding="async"
+                                 alt="Session report showing a prompt and Claude’s reply about rotating photo thumbnails.">
+                        </a>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="organiser-section organiser-split" aria-labelledby="notes-title">
+            <div>
+                <h2 id="notes-title">Keep notes, screenshots, and documents with the session</h2>
+                <p>Paste a note or screenshot into a card’s summary. Drop a PDF, spreadsheet, or log onto the notes to save a copy and add a link to it. Use Markdown checklists for next steps or pull an exchange straight from the report into your notes.</p>
+                <p><strong>Copy ID and Title</strong> makes it easy to link related sessions. Paste the reference into another card’s notes and Ctrl-click the ID to find the original session on the board.</p>
+            </div>
+            <figure class="organiser-figure">
+                <a href="demo-notes.png" aria-label="View the full-size session notes screenshot">
+                    <img src="demo-notes.png" width="960" height="640" loading="lazy" decoding="async"
+                         alt="Expanded summary notes on a demo card with a checklist, a screenshot, and a linked document.">
+                </a>
+            </figure>
+        </section>
+
+        <section class="organiser-section" aria-labelledby="branches-title">
+            <h2 id="branches-title">Follow the work from session to pull request</h2>
+            <p class="organiser-copy">See which branches a session created or committed on and which worktrees it used. Open the <strong>Branches</strong> report to review them by bucket and check what’s still on disk. On Windows, select a branch to look up its Azure DevOps pull requests, including completed ones. This uses the Azure CLI and its DevOps extension.</p>
         </section>
 
         <section class="organiser-section" aria-labelledby="install-title">
             <h2 id="install-title">Install and run</h2>
+            <p class="organiser-copy">Add your Claude Code project folders to the board, then move sessions between custom buckets as work progresses.</p>
             <div class="organiser-grid">
                 <div>
                     <h3>Windows x64</h3>
@@ -81,15 +149,20 @@
                 </div>
                 <div>
                     <h3>Linux x64</h3>
-                    <p>Install the Ubuntu or Debian <code>.deb</code>, then run <code>session-organiser --serve</code> to open the board in your default browser. Press <kbd>Ctrl+C</kbd> in the terminal to stop it.</p>
+                    <p>Install the Debian or Ubuntu <code>.deb</code> or the <code>.rpm</code> for RPM-based distributions. Run <code>session-organiser --serve</code> to open the board in your browser.</p>
                 </div>
+            </div>
+            <div class="intro-actions">
+                <a class="button" href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser/releases/latest">Get downloads</a>
+                <a href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser/blob/main/CSO/docs/user-guide.md">Read the user guide</a>
+                <a href="https://github.com/RealPlasticCheese/ClaudeSessionOrganiser">Source on GitHub</a>
             </div>
         </section>
     </main>
 
     <footer class="site-footer shell">
         <p>Made by Frank Tzanabetis with some help from GPT Codex.</p>
-        <a href="/home/">All projects <span aria-hidden="true">→</span></a>
+        <a href="/home/">All projects</a>
     </footer>
 </body>
 </html>
