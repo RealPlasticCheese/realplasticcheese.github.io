@@ -3,25 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kate Bathgate · Tranzmission and Beat in the Street</title>
+<title>Kate Bathgate’s Tranzmission &amp; Beat in the Street Archive | 3RRR Melbourne</title>
+<meta name="description" content="Browse Kate Bathgate’s Tranzmission and Beat in the Street recordings from Melbourne’s Triple R (3RRR), plus her triple j Mix Up set. Download the source list as CSV.">
+<link rel="canonical" href="https://plasticcheese.com/tranzmission/tranzmission.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kate Bathgate’s Tranzmission &amp; Beat in the Street Archive">
+<meta property="og:description" content="Browse Kate Bathgate’s Tranzmission and Beat in the Street recordings from Melbourne’s Triple R (3RRR), plus her triple j Mix Up set. Download the source list as CSV.">
+<meta property="og:url" content="https://plasticcheese.com/tranzmission/tranzmission.html">
+<meta property="og:locale" content="en_AU">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G1C3TXDKX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-4G1C3TXDKX');
+    </script>
+<script>
+(function () {
+    const root = document.documentElement;
+    const storageKey = "tranzmission-theme";
+
+    function applyTheme(theme) {
+        if (theme === "light" || theme === "dark") {
+            root.dataset.theme = theme;
+        } else {
+            delete root.dataset.theme;
+        }
+    }
+
+    try {
+        applyTheme(localStorage.getItem(storageKey));
+    } catch {
+        // The system preference still applies when storage is unavailable.
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const theme = document.getElementById("theme");
+        theme.value = root.dataset.theme || "system";
+        theme.addEventListener("change", function () {
+            applyTheme(theme.value);
+            try {
+                localStorage.setItem(storageKey, theme.value);
+            } catch {
+                // The selected theme still applies to the current page.
+            }
+        });
+        document.getElementById("theme-control").hidden = false;
+    });
+})();
+</script>
 <style>
-:root{--ivory:#f7f5ed;--ink:#19241f;--rule:#d1d5c8;--muted:#4c6057;--gold:#ffc85a;--red:#ae3919;--link:#005c55;--paper:#fffef9;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+:root {
+    color-scheme: light dark;
+    --ivory: light-dark(#f7f5ed, #111b17);
+    --ink: light-dark(#19241f, #edf4ef);
+    --rule: light-dark(#d1d5c8, #3c5046);
+    --muted: light-dark(#4c6057, #afc3b7);
+    --gold: #ffc85a;
+    --red: light-dark(#ae3919, #ffad91);
+    --link: light-dark(#005c55, #8ce3cd);
+    --paper: light-dark(#fffef9, #1b2a23);
+    --control-border: light-dark(#87998d, #788e81);
+    --control-hover: light-dark(#f4ebcf, #34473a);
+    --active-bg: light-dark(#19241f, #a9dfca);
+    --active-text: light-dark(#fff, #13251d);
+    --active-count: light-dark(var(--gold), #354f42);
+    --row-hover: light-dark(#fff9e8, #24372d);
+    --focus: light-dark(#ad4722, #ffad91);
+    --beat: light-dark(#006653, #82dbc0);
+    --mix-up: light-dark(#674394, #d8baff);
+    --cyberthon: light-dark(#2c5180, #adcfff);
+    --records: light-dark(#805116, #f4cc86);
+    --unverified: light-dark(#645e56, #c9c2b8);
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--ivory);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--red)}button,select,input{font:inherit;color:inherit}
 button,select,summary{cursor:pointer}
-:focus-visible{outline:3px solid #ce6339;outline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .wrap{width:min(1220px,94%);margin:auto}
-header{background:#192922;color:var(--paper);border-bottom:5px solid #f37845}
+header{background:#192922;color:#fffef9;border-bottom:5px solid #f37845}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 0 30px}
 .kicker,.label,.id,.time,.src span,.meta,th{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .kicker{font-weight:700;font-size:12px;letter-spacing:.13em;color:var(--gold)}
 h1{font-size:clamp(38px,5vw,67px);line-height:1.07;letter-spacing:-.065em;font-weight:750;margin:8px 0 10px}
 .banner p{margin:0;color:#dde6dc;font-size:16px}
 .tape{flex:0 0 auto;width:210px;transform:rotate(-4deg);margin-right:13px}
-.info{display:flex;gap:15px;align-items:start;justify-content:space-between;padding:20px 0}
+.info{display:flex;flex-wrap:wrap;gap:15px;align-items:start;justify-content:space-between;padding:20px 0}
 .info p{max-width:820px;margin:0;font-size:15px;line-height:1.5}
+.info p+p{margin-top:6px}
+.archive-actions,.theme-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.archive-actions a{font-weight:650}
 .info b{font-weight:700}
 details{padding:.6em 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14px}
 details p{max-width:96ch;margin:8px 0}
@@ -29,12 +108,12 @@ summary{color:var(--link);font-weight:650;width:fit-content}
 .filters{display:none}
 .js .filters{display:block;position:sticky;top:0;z-index:4;background:var(--ivory);border-bottom:1px solid var(--rule);padding:13px 0 10px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button,select,input,.clear{background:var(--paper);border:1px solid #b8c4bb;border-radius:5px}
+.tabs button,select,input,.clear{background:var(--paper);border:1px solid var(--control-border);border-radius:5px}
 .tabs button,.clear,select{padding:7px 11px;font-size:14px}
-button:hover{background:#f4ebcf}
-.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:hover{background:var(--control-hover)}
+.tabs button[aria-pressed=true]{background:var(--active-bg);border-color:var(--active-bg);color:var(--active-text)}
 .tabs em{font:12px var(--mono);margin-left:6px;opacity:.85}
-.tabs button[aria-pressed=true] em{color:var(--gold);opacity:1}
+.tabs button[aria-pressed=true] em{color:var(--active-count);opacity:1}
 .tools{display:flex;gap:8px;margin:10px 0 8px}
 .tools input{min-width:100px;flex:1;padding:8px 12px}
 .meta{font-size:12px;color:var(--muted);margin:0;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -42,8 +121,8 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
 col:nth-child(1){width:15%}col:nth-child(2){width:43%}col:nth-child(3){width:11%}col:nth-child(4){width:31%}
 th{font-size:11px;letter-spacing:.075em;text-transform:uppercase;text-align:left;padding:12px 12px;color:var(--muted);font-weight:700}
 td{background:var(--paper);border-bottom:1px solid var(--rule);padding:14px 12px;vertical-align:top;overflow-wrap:anywhere}
-tr:hover td{background:#fff9e8}
-tr[data-prog=T]{--cat:var(--red)}tr[data-prog=B]{--cat:#006653}tr[data-prog=J]{--cat:#674394}tr[data-prog=C]{--cat:#2c5180}tr[data-prog=R]{--cat:#805116}tr[data-prog=U]{--cat:#645e56}
+tr:hover td{background:var(--row-hover)}
+tr[data-prog=T]{--cat:var(--red)}tr[data-prog=B]{--cat:var(--beat)}tr[data-prog=J]{--cat:var(--mix-up)}tr[data-prog=C]{--cat:var(--cyberthon)}tr[data-prog=R]{--cat:var(--records)}tr[data-prog=U]{--cat:var(--unverified)}
 td:first-child{box-shadow:inset 3px 0 var(--cat)}
 .id,.time{font-size:14px;font-weight:600}
 .id{display:block;color:var(--cat);margin-top:3px;font-size:12px}
@@ -54,7 +133,7 @@ strong.title{font-size:16px;line-height:1.28;display:block;margin:3px 0 4px;lett
 .source li+li{margin-top:10px;border-top:1px dotted var(--rule);padding-top:7px}
 .src{font-weight:650;text-decoration:none;font-size:14px}
 .src:hover,.title a:hover{text-decoration:underline}
-.src span{font-size:12px;font-weight:400;color:#435951;margin-left:8px;white-space:nowrap}
+.src span{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px;white-space:nowrap}
 .by{display:block;font-size:12px;color:var(--muted);margin-top:1px}
 .title a{color:var(--ink);text-decoration:none}
 .note a{white-space:nowrap}
@@ -62,11 +141,11 @@ strong.title{font-size:16px;line-height:1.28;display:block;margin:3px 0 4px;lett
 footer{padding:24px 0 45px;color:var(--muted);font-size:14px}
 footer p{margin:8px 0}
 footer a{display:inline-block;margin-right:16px}
-::placeholder{color:#597066;opacity:1}
+::placeholder{color:var(--muted);opacity:1}
 [hidden]{display:none!important}
 @media(max-width:850px){.tape{width:145px}.tools{flex-wrap:wrap}.tools input{flex-basis:65%}.js .filters{position:static}col:nth-child(1){width:18%}col:nth-child(2){width:39%}col:nth-child(3){width:13%}col:nth-child(4){width:30%}td,th{padding:12px 9px}.time{font-size:13px}.tabs button,.clear,select{font-size:13px;padding:7px 8px}}
 @media(max-width:650px){.banner{padding:24px 0}.kicker{font-size:10px}.banner p{font-size:14px}.tape{display:none}.wrap{width:92%}h1{font-size:44px}.info{padding:16px 0}.tools input{flex-basis:100%}.tools select{flex:1;min-width:0}.tabs em{font-size:11px;margin-left:4px}table,tbody{display:block}thead,colgroup{display:none}tr{display:grid;grid-template-columns:1fr max-content;margin:12px 0;border:1px solid var(--rule);border-left:4px solid var(--cat);background:var(--paper);border-radius:4px}td{display:block;border:0;background:transparent;padding:4px 12px}.id{display:inline-block;margin:0 0 0 9px}td:first-child{box-shadow:none;grid-area:1/1;padding-top:12px}td:nth-child(2){grid-area:2/1/3/3}td:nth-child(3){grid-area:1/2;padding-top:12px}td:nth-child(4){grid-area:3/1/4/3;padding-bottom:14px}.source{display:flex;gap:8px 18px;flex-wrap:wrap}.source li+li{margin-top:0;padding-top:0;border:0}.src{font-size:13px}.src span{font-size:11px}.label{font-size:10px}strong.title{font-size:17px}.meta span+span{display:none}}
-@media print{@page{size:A4 landscape;margin:10mm}body{font-size:10pt;color:#111;background:white}.wrap{width:100%}header{background:none;color:#111;border-bottom:2px solid black}.banner{padding:0 0 9px}.banner p,.kicker{color:#333}h1{font-size:28pt}.tape,.filters,.info+details{display:none!important}tr{break-inside:avoid}td,th{padding:5px 7px}.info{padding:8px 0}.info p,.src,.note,.time{font-size:9pt}.title a{font-size:11pt}.by,.id{font-size:8pt}.source li+li{margin-top:4px;padding-top:2px}}
+@media print{:root,:root[data-theme]{color-scheme:light}@page{size:A4 landscape;margin:10mm}body{font-size:10pt;color:#111;background:white}.wrap{width:100%}header{background:none;color:#111;border-bottom:2px solid black}.banner{padding:0 0 9px}.banner p,.kicker{color:#333}h1{font-size:28pt}.tape,.filters,.archive-actions,.info+details{display:none!important}tr{break-inside:avoid}td,th{padding:5px 7px}.info{padding:8px 0}.info p,.src,.note,.time{font-size:9pt}.title a{font-size:11pt}.by,.id{font-size:8pt}.source li+li{margin-top:4px;padding-top:2px}}
 </style>
 </head>
 <body>
@@ -75,7 +154,26 @@ footer a{display:inline-block;margin-right:16px}
 <h1>Kate Bathgate</h1>
 <p>Tranzmission &nbsp;·&nbsp; Beat in the Street &nbsp;·&nbsp; triple j Mix Up</p></div>
 <svg class="tape" viewBox="0 0 224 140" aria-hidden="true"><rect x="2" y="2" width="220" height="136" rx="12" fill="#d4dccb" stroke="#0d160f" stroke-width="3"/><rect x="11" y="11" width="202" height="98" rx="5" fill="#fffaf0"/><path d="M11 45H213V93H11" fill="#eb7341"/><path d="M11 79H213V90H11" fill="#ffca53"/><g fill="#192922"><rect x="19" y="18" width="19" height="20" rx="2"/><rect x="37" y="49" width="150" height="46" rx="22"/></g><text x="28" y="33" font-size="14" text-anchor="middle" font-family="monospace" font-weight="bold" fill="white">A</text><text x="47" y="33" font-size="13" font-family="monospace" font-weight="bold" fill="#192922" letter-spacing="1.9">TRANZMISSION</text><text x="180" y="33" font-size="12" font-family="monospace" fill="#192922">C90</text><path d="M50 37H201" stroke="#192922"/><g stroke="#f4eedb" stroke-width="6" stroke-dasharray="9 4" fill="none"><circle cx="62" cy="72" r="12.4"/><circle cx="162" cy="72" r="12.4"/></g><rect x="85" y="62" width="54" height="20" rx="3" fill="#728377"/><path d="M85 62Q91 72 85 82H98Q103 72 98 62Z" fill="#323a33"/><path d="M47 137L55 115H169L177 137" fill="#9fae9c" stroke="#192922"/><g fill="#192922"><circle cx="69" cy="128" r="4"/><circle cx="155" cy="128" r="4"/><circle cx="15" cy="125" r="3"/><circle cx="209" cy="125" r="3"/></g></svg>
-</div></header><main class="wrap"><div class="info"><p><b>87 radio entries · 109 listening links</b> &nbsp; The tapes run for about 105 hours using one copy per entry. Some overlap or include parts of other shows. The video archives, two record releases and six unverified leads are listed separately.</p></div><details><summary>How the tapes were matched and dated</summary><p>Links open the source pages. The first link in each row supplies its running time. Titles, guest credits, event details and durations helped identify likely copies. Without comparing the audio, some matches remain tentative. A short tape can be part of a longer show.</p><p>Dates follow Australian day–month order. A question mark or two years indicates uncertainty. Dates without a day often come from a cassette label or a nearby rave. Undated tapes come last within each programme. Tape and teaser numbers are Richard Tropea’s labels, even when the number in the URL differs.</p><p>The search included Tranzmission, Transmission, Trancemission, Beat in the Street, Beat on the Street, BOTS, 3RRR, RRR and guest names. The catalogue covers public listings found by 30 December 2026. Private tapes and unindexed uploads may exist. Playback availability can change.</p><p>For Kate on her own, try <a class="" href="https://www.mixcloud.com/richardtropea/tape-25-recording-of-kate-bathgates-tranzmission-radio-show-on-3rrr/" target="_blank" rel="noopener noreferrer">Tape 25</a> or <a class="" href="https://www.mixcloud.com/richardtropea/tape-24-recording-of-kate-bathgates-beat-in-the-street/" target="_blank" rel="noopener noreferrer">Tape 24</a>. For interviews, start with <a class="" href="https://www.mixcloud.com/richardtropea/tape-58-beat-in-the-street-guest-interview-with-ollie-olsen/" target="_blank" rel="noopener noreferrer">Ollie Olsen</a> or <a class="" href="https://www.mixcloud.com/richardtropea/tape-55-tranzmission-with-guest-dj-danny-d/" target="_blank" rel="noopener noreferrer">Claude Young</a>.</p></details><div class="filters"><nav class="tabs" aria-label="Category"><button type="button" data-filter="all" aria-pressed="true">All<em>98</em></button><button type="button" data-filter="radio" aria-pressed="false">Radio<em>87</em></button><button type="button" data-filter="T" aria-pressed="false">Tranzmission<em>52</em></button><button type="button" data-filter="B" aria-pressed="false">Beat in the Street<em>34</em></button><button type="button" data-filter="J" aria-pressed="false">triple j Mix Up<em>1</em></button><button type="button" data-filter="C" aria-pressed="false">Cyberthon<em>3</em></button><button type="button" data-filter="R" aria-pressed="false">Records<em>2</em></button><button type="button" data-filter="U" aria-pressed="false">Unverified<em>6</em></button></nav><div class="tools"><input id="search" aria-label="Search the catalogue" type="search" placeholder="Search a DJ, event, tape number or year…"><select id="platform" aria-label="Source platform"><option value="">All platforms</option><option>Mixcloud</option><option>SoundCloud</option><option>YouTube</option><option>ACMI</option><option>Discogs</option></select><select id="sort" aria-label="Sort order"><option value="show">By programme</option><option value="date">Oldest first</option><option value="long">Longest first</option><option value="title">By title</option></select><button class="clear" id="reset">Reset</button></div><div class="meta"><span id="total" aria-live="polite"></span><span>Source links include likely copies and excerpts</span></div></div><table aria-label="Kate Bathgate archive"><colgroup><col><col><col><col></colgroup><thead><tr><th>Date</th><th>Recording</th><th>Length</th><th>Source &amp; uploader</th></tr></thead><tbody id="entries">
+</div></header>
+<main class="wrap">
+<div class="info">
+    <div>
+        <p>Explore Kate Bathgate’s 1990s <strong>Tranzmission</strong> and <strong>Beat in the Street</strong> radio shows on Melbourne’s Triple R (3RRR 102.7 FM), plus her triple j Mix Up set.</p>
+        <p><b>87 radio entries · 109 listening links</b> &nbsp; The tapes run for about 105 hours using one copy per entry. Some overlap or include parts of other shows. The video archives, two record releases and six unverified leads are listed separately.</p>
+    </div>
+    <div class="archive-actions">
+        <a href="sources.csv" download>Download sources (CSV)</a>
+        <div class="theme-control" id="theme-control" hidden>
+            <label for="theme">Theme</label>
+            <select id="theme">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+        </div>
+    </div>
+</div>
+<details><summary>How the tapes were matched and dated</summary><p>Links open the source pages. The first link in each row supplies its running time. Titles, guest credits, event details and durations helped identify likely copies. Without comparing the audio, some matches remain tentative. A short tape can be part of a longer show.</p><p>Dates follow Australian day–month order. A question mark or two years indicates uncertainty. Dates without a day often come from a cassette label or a nearby rave. Undated tapes come last within each programme. Tape and teaser numbers are Richard Tropea’s labels, even when the number in the URL differs.</p><p>The search included Tranzmission, Transmission, Trancemission, Beat in the Street, Beat on the Street, BOTS, 3RRR, RRR and guest names. The catalogue covers public listings found by 30 December 2026. Private tapes and unindexed uploads may exist. Playback availability can change.</p><p>For Kate on her own, try <a class="" href="https://www.mixcloud.com/richardtropea/tape-25-recording-of-kate-bathgates-tranzmission-radio-show-on-3rrr/" target="_blank" rel="noopener noreferrer">Tape 25</a> or <a class="" href="https://www.mixcloud.com/richardtropea/tape-24-recording-of-kate-bathgates-beat-in-the-street/" target="_blank" rel="noopener noreferrer">Tape 24</a>. For interviews, start with <a class="" href="https://www.mixcloud.com/richardtropea/tape-58-beat-in-the-street-guest-interview-with-ollie-olsen/" target="_blank" rel="noopener noreferrer">Ollie Olsen</a> or <a class="" href="https://www.mixcloud.com/richardtropea/tape-55-tranzmission-with-guest-dj-danny-d/" target="_blank" rel="noopener noreferrer">Claude Young</a>.</p></details><div class="filters"><nav class="tabs" aria-label="Category"><button type="button" data-filter="all" aria-pressed="true">All<em>98</em></button><button type="button" data-filter="radio" aria-pressed="false">Radio<em>87</em></button><button type="button" data-filter="T" aria-pressed="false">Tranzmission<em>52</em></button><button type="button" data-filter="B" aria-pressed="false">Beat in the Street<em>34</em></button><button type="button" data-filter="J" aria-pressed="false">triple j Mix Up<em>1</em></button><button type="button" data-filter="C" aria-pressed="false">Cyberthon<em>3</em></button><button type="button" data-filter="R" aria-pressed="false">Records<em>2</em></button><button type="button" data-filter="U" aria-pressed="false">Unverified<em>6</em></button></nav><div class="tools"><input id="search" aria-label="Search the catalogue" type="search" placeholder="Search a DJ, event, tape number or year…"><select id="platform" aria-label="Source platform"><option value="">All platforms</option><option>Mixcloud</option><option>SoundCloud</option><option>YouTube</option><option>ACMI</option><option>Discogs</option></select><select id="sort" aria-label="Sort order"><option value="show">By programme</option><option value="date">Oldest first</option><option value="long">Longest first</option><option value="title">By title</option></select><button class="clear" id="reset">Reset</button></div><div class="meta"><span id="total" aria-live="polite"></span><span>Source links include likely copies and excerpts</span></div></div><table aria-label="Kate Bathgate archive"><colgroup><col><col><col><col></colgroup><thead><tr><th>Date</th><th>Recording</th><th>Length</th><th>Source &amp; uploader</th></tr></thead><tbody id="entries">
 <tr id="T01" data-prog="T" data-radio="1" data-pos="0" data-links="1" data-plats="YouTube" data-date="19930933" data-name="Cosmic Baby special · September" data-seconds="3971" data-key="Cosmic Baby special · September  Sep 1993 3RRR Melbourne Tranzmission Transmission Trancemission   Kate Bathgate   YouTube Cosmic Baby special · September Sep 1993 freeze84"><td>Sep 1993 <span class="id">T01</span></td><td><span class="label">Tranzmission</span> <strong class="title"><a class="" href="https://www.youtube.com/watch?v=rL5faEis43k" target="_blank" rel="noopener noreferrer">Cosmic Baby special · September</a></strong> <span class="note">Interview upload. May overlap the longer interview labelled 1993.</span></td><td class="time">1:06:11</td><td><ul class="source"><li><a class="src" href="https://www.youtube.com/watch?v=rL5faEis43k" target="_blank" rel="noopener noreferrer">YouTube ↗</a> <span class="by">freeze84</span></li></ul></td></tr>
 <tr id="T02" data-prog="T" data-radio="1" data-pos="1" data-links="4" data-plats="Mixcloud SoundCloud YouTube" data-date="19930933" data-name="Jayse Knipe? · Cosmic Baby warm-up" data-seconds="5944" data-key="Jayse Knipe? · Cosmic Baby warm-up  Sep 1993? 3RRR Melbourne Tranzmission Transmission Trancemission   Kate Bathgate   Mixcloud Jayse Knipe? · Cosmic Baby warm-up Sep 1993? 6277MISSION SoundCloud Jayse Knipe · Cosmic Baby warm-up 4 Sep 1993 Czareen YouTube Cosmic Baby warm-up Sep 1993 damoscreek SoundCloud Cosmic Baby radio mix · 10-minute cut Sep 1993 krvfm"><td>Sep 1993? <span class="id">T02</span></td><td><span class="label">Tranzmission</span> <strong class="title"><a class="" href="https://www.mixcloud.com/6277MISSION/cosmic-baby-transmission-radio-3rrr-melbourne22-09-1993/" target="_blank" rel="noopener noreferrer">Jayse Knipe? · Cosmic Baby warm-up</a></strong> <span class="note">SoundCloud credits Jayse Knipe on 4 September. Mixcloud labels it Cosmic Baby on 22 September. MixesDB questions that credit and date. YouTube describes a warm-up. A 10-minute cut also exists. <a class="" href="https://www.mixesdb.com/w/1993-08_-_Cosmic_Baby_-_Tranzmission,_Radio_3RRR" target="_blank" rel="noopener noreferrer">MixesDB</a></span></td><td class="time">1:39:04</td><td><ul class="source"><li><a class="src" href="https://www.mixcloud.com/6277MISSION/cosmic-baby-transmission-radio-3rrr-melbourne22-09-1993/" target="_blank" rel="noopener noreferrer">Mixcloud ↗</a> <span class="by">6277MISSION</span></li><li><a class="src" href="https://soundcloud.com/czareen77/kate-bathgates-3rrr-tranzmission-radio-mix-by-jayse-knipe-sept-1993" target="_blank" rel="noopener noreferrer">SoundCloud · Jayse Knipe ↗<span>1:39:04</span></a> <span class="by">Czareen</span></li><li><a class="src" href="https://www.youtube.com/watch?v=1R1TYj9_DeQ" target="_blank" rel="noopener noreferrer">YouTube ↗<span>1:39:05</span></a> <span class="by">damoscreek</span></li><li><a class="src" href="https://soundcloud.com/krvfm/cosmic-baby-harald-bluchel-3rrr-transmission-radio-mix-sept-93-cuted" target="_blank" rel="noopener noreferrer">SoundCloud · Cut ↗<span>10:05</span></a> <span class="by">krvfm</span></li></ul></td></tr>
 <tr id="T03" data-prog="T" data-radio="1" data-pos="2" data-links="2" data-plats="Mixcloud YouTube" data-date="19931133" data-name="Kenny Ken · Pleasure warm-up" data-seconds="3654" data-key="Kenny Ken · Pleasure warm-up  Nov 1993 3RRR Melbourne Tranzmission Transmission Trancemission   Kate Bathgate   Mixcloud Kenny Ken · Pleasure warm-up Nov 1993 Korsion YouTube Kenny Ken · Pleasure Nov 1993 damoscreek"><td>Nov 1993 <span class="id">T03</span></td><td><span class="label">Tranzmission</span> <strong class="title"><a class="" href="https://www.mixcloud.com/korsion_/kenny-ken-3rrr-tranzmission-1993-pleasure-warm-up/" target="_blank" rel="noopener noreferrer">Kenny Ken · Pleasure warm-up</a></strong> </td><td class="time">1:00:54</td><td><ul class="source"><li><a class="src" href="https://www.mixcloud.com/korsion_/kenny-ken-3rrr-tranzmission-1993-pleasure-warm-up/" target="_blank" rel="noopener noreferrer">Mixcloud ↗</a> <span class="by">Korsion</span></li><li><a class="src" href="https://www.youtube.com/watch?v=tXOwO5JTLFI" target="_blank" rel="noopener noreferrer">YouTube ↗<span>1:00:54</span></a> <span class="by">damoscreek</span></li></ul></td></tr>
