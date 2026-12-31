@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kate Bathgate’s Tranzmission &amp; Beat in the Street Archive | 3RRR Melbourne</title>
 <meta name="description" content="Browse Kate Bathgate’s Tranzmission and Beat in the Street recordings from Melbourne’s Triple R (3RRR), plus her triple j Mix Up set. Download the source list as CSV.">
-<link rel="canonical" href="https://plasticcheese.com/tranzmission/tranzmission.html">
+<link rel="canonical" href="https://plasticcheese.com/tranzmission/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kate Bathgate’s Tranzmission &amp; Beat in the Street Archive">
 <meta property="og:description" content="Browse Kate Bathgate’s Tranzmission and Beat in the Street recordings from Melbourne’s Triple R (3RRR), plus her triple j Mix Up set. Download the source list as CSV.">
-<meta property="og:url" content="https://plasticcheese.com/tranzmission/tranzmission.html">
+<meta property="og:url" content="https://plasticcheese.com/tranzmission/">
 <meta property="og:locale" content="en_AU">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G1C3TXDKX"></script>
@@ -55,13 +55,14 @@
     });
 })();
 </script>
+<link rel="stylesheet" href="../assets/site.css">
 <style>
 :root {
     color-scheme: light dark;
     --ivory: light-dark(#f7f5ed, #111b17);
     --ink: light-dark(#19241f, #edf4ef);
     --rule: light-dark(#d1d5c8, #3c5046);
-    --muted: light-dark(#4c6057, #afc3b7);
+    --archive-muted: light-dark(#4c6057, #afc3b7);
     --gold: #ffc85a;
     --red: light-dark(#ae3919, #ffad91);
     --link: light-dark(#005c55, #8ce3cd);
@@ -89,7 +90,9 @@ a:hover{color:var(--red)}button,select,input{font:inherit;color:inherit}
 button,select,summary{cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .wrap{width:min(1220px,94%);margin:auto}
-header{background:#192922;color:#fffef9;border-bottom:5px solid #f37845}
+.archive-header{background:#192922;color:#fffef9;border-bottom:5px solid #f37845}
+.site-masthead{background:var(--background);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+.site-masthead .brand{color:inherit}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 0 30px}
 .kicker,.label,.id,.time,.src span,.meta,th{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .kicker{font-weight:700;font-size:12px;letter-spacing:.13em;color:var(--gold)}
@@ -116,10 +119,10 @@ button:hover{background:var(--control-hover)}
 .tabs button[aria-pressed=true] em{color:var(--active-count);opacity:1}
 .tools{display:flex;gap:8px;margin:10px 0 8px}
 .tools input{min-width:100px;flex:1;padding:8px 12px}
-.meta{font-size:12px;color:var(--muted);margin:0;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.meta{font-size:12px;color:var(--archive-muted);margin:0;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 col:nth-child(1){width:15%}col:nth-child(2){width:43%}col:nth-child(3){width:11%}col:nth-child(4){width:31%}
-th{font-size:11px;letter-spacing:.075em;text-transform:uppercase;text-align:left;padding:12px 12px;color:var(--muted);font-weight:700}
+th{font-size:11px;letter-spacing:.075em;text-transform:uppercase;text-align:left;padding:12px 12px;color:var(--archive-muted);font-weight:700}
 td{background:var(--paper);border-bottom:1px solid var(--rule);padding:14px 12px;vertical-align:top;overflow-wrap:anywhere}
 tr:hover td{background:var(--row-hover)}
 tr[data-prog=T]{--cat:var(--red)}tr[data-prog=B]{--cat:var(--beat)}tr[data-prog=J]{--cat:var(--mix-up)}tr[data-prog=C]{--cat:var(--cyberthon)}tr[data-prog=R]{--cat:var(--records)}tr[data-prog=U]{--cat:var(--unverified)}
@@ -128,34 +131,46 @@ td:first-child{box-shadow:inset 3px 0 var(--cat)}
 .id{display:block;color:var(--cat);margin-top:3px;font-size:12px}
 .label{font-size:11px;letter-spacing:.045em;color:var(--cat);font-weight:700;text-transform:uppercase;display:block}
 strong.title{font-size:16px;line-height:1.28;display:block;margin:3px 0 4px;letter-spacing:-.015em;font-weight:680}
-.note{display:block;color:var(--muted);font-size:13.5px;line-height:1.42;margin-top:5px}
+.note{display:block;color:var(--archive-muted);font-size:13.5px;line-height:1.42;margin-top:5px}
 .source{list-style:none;margin:0;padding:0}
 .source li+li{margin-top:10px;border-top:1px dotted var(--rule);padding-top:7px}
 .src{font-weight:650;text-decoration:none;font-size:14px}
 .src:hover,.title a:hover{text-decoration:underline}
-.src span{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px;white-space:nowrap}
-.by{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.src span{font-size:12px;font-weight:400;color:var(--archive-muted);margin-left:8px;white-space:nowrap}
+.by{display:block;font-size:12px;color:var(--archive-muted);margin-top:1px}
 .title a{color:var(--ink);text-decoration:none}
 .note a{white-space:nowrap}
 .no{border:1px solid var(--rule);border-radius:6px;padding:25px;margin:12px 0;background:var(--paper)}
-footer{padding:24px 0 45px;color:var(--muted);font-size:14px}
+footer{padding:24px 0 45px;color:var(--archive-muted);font-size:14px}
 footer p{margin:8px 0}
 footer a{display:inline-block;margin-right:16px}
-::placeholder{color:var(--muted);opacity:1}
+::placeholder{color:var(--archive-muted);opacity:1}
 [hidden]{display:none!important}
 @media(max-width:850px){.tape{width:145px}.tools{flex-wrap:wrap}.tools input{flex-basis:65%}.js .filters{position:static}col:nth-child(1){width:18%}col:nth-child(2){width:39%}col:nth-child(3){width:13%}col:nth-child(4){width:30%}td,th{padding:12px 9px}.time{font-size:13px}.tabs button,.clear,select{font-size:13px;padding:7px 8px}}
 @media(max-width:650px){.banner{padding:24px 0}.kicker{font-size:10px}.banner p{font-size:14px}.tape{display:none}.wrap{width:92%}h1{font-size:44px}.info{padding:16px 0}.tools input{flex-basis:100%}.tools select{flex:1;min-width:0}.tabs em{font-size:11px;margin-left:4px}table,tbody{display:block}thead,colgroup{display:none}tr{display:grid;grid-template-columns:1fr max-content;margin:12px 0;border:1px solid var(--rule);border-left:4px solid var(--cat);background:var(--paper);border-radius:4px}td{display:block;border:0;background:transparent;padding:4px 12px}.id{display:inline-block;margin:0 0 0 9px}td:first-child{box-shadow:none;grid-area:1/1;padding-top:12px}td:nth-child(2){grid-area:2/1/3/3}td:nth-child(3){grid-area:1/2;padding-top:12px}td:nth-child(4){grid-area:3/1/4/3;padding-bottom:14px}.source{display:flex;gap:8px 18px;flex-wrap:wrap}.source li+li{margin-top:0;padding-top:0;border:0}.src{font-size:13px}.src span{font-size:11px}.label{font-size:10px}strong.title{font-size:17px}.meta span+span{display:none}}
-@media print{:root,:root[data-theme]{color-scheme:light}@page{size:A4 landscape;margin:10mm}body{font-size:10pt;color:#111;background:white}.wrap{width:100%}header{background:none;color:#111;border-bottom:2px solid black}.banner{padding:0 0 9px}.banner p,.kicker{color:#333}h1{font-size:28pt}.tape,.filters,.archive-actions,.info+details{display:none!important}tr{break-inside:avoid}td,th{padding:5px 7px}.info{padding:8px 0}.info p,.src,.note,.time{font-size:9pt}.title a{font-size:11pt}.by,.id{font-size:8pt}.source li+li{margin-top:4px;padding-top:2px}}
+@media print{:root,:root[data-theme]{color-scheme:light}@page{size:A4 landscape;margin:10mm}body{font-size:10pt;color:#111;background:white}.wrap{width:100%}.archive-header{background:none;color:#111;border-bottom:2px solid black}.banner{padding:0 0 9px}.banner p,.kicker{color:#333}h1{font-size:28pt}.site-masthead,.tape,.filters,.archive-actions,.info+details{display:none!important}tr{break-inside:avoid}td,th{padding:5px 7px}.info{padding:8px 0}.info p,.src,.note,.time{font-size:9pt}.title a{font-size:11pt}.by,.id{font-size:8pt}.source li+li{margin-top:4px;padding-top:2px}}
 </style>
 </head>
 <body>
-<header><div class="wrap banner"><div>
+<div class="site-masthead">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+        <a class="brand" href="/home/" aria-label="plasticcheese home">
+            <img src="../plasticcheese.jpg" alt="" width="90" height="84">
+            <span class="brand-name">plasticcheese</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/home/">All projects</a>
+        </nav>
+    </header>
+</div>
+<header class="archive-header"><div class="wrap banner"><div>
 <div class="kicker">MELBOURNE &nbsp; / &nbsp; 3RRR 102.7 FM &nbsp; / &nbsp; 1990s</div>
 <h1>Kate Bathgate</h1>
 <p>Tranzmission &nbsp;·&nbsp; Beat in the Street &nbsp;·&nbsp; triple j Mix Up</p></div>
 <svg class="tape" viewBox="0 0 224 140" aria-hidden="true"><rect x="2" y="2" width="220" height="136" rx="12" fill="#d4dccb" stroke="#0d160f" stroke-width="3"/><rect x="11" y="11" width="202" height="98" rx="5" fill="#fffaf0"/><path d="M11 45H213V93H11" fill="#eb7341"/><path d="M11 79H213V90H11" fill="#ffca53"/><g fill="#192922"><rect x="19" y="18" width="19" height="20" rx="2"/><rect x="37" y="49" width="150" height="46" rx="22"/></g><text x="28" y="33" font-size="14" text-anchor="middle" font-family="monospace" font-weight="bold" fill="white">A</text><text x="47" y="33" font-size="13" font-family="monospace" font-weight="bold" fill="#192922" letter-spacing="1.9">TRANZMISSION</text><text x="180" y="33" font-size="12" font-family="monospace" fill="#192922">C90</text><path d="M50 37H201" stroke="#192922"/><g stroke="#f4eedb" stroke-width="6" stroke-dasharray="9 4" fill="none"><circle cx="62" cy="72" r="12.4"/><circle cx="162" cy="72" r="12.4"/></g><rect x="85" y="62" width="54" height="20" rx="3" fill="#728377"/><path d="M85 62Q91 72 85 82H98Q103 72 98 62Z" fill="#323a33"/><path d="M47 137L55 115H169L177 137" fill="#9fae9c" stroke="#192922"/><g fill="#192922"><circle cx="69" cy="128" r="4"/><circle cx="155" cy="128" r="4"/><circle cx="15" cy="125" r="3"/><circle cx="209" cy="125" r="3"/></g></svg>
 </div></header>
-<main class="wrap">
+<main id="main" class="wrap">
 <div class="info">
     <div>
         <p>Explore Kate Bathgate’s 1990s <strong>Tranzmission</strong> and <strong>Beat in the Street</strong> radio shows on Melbourne’s Triple R (3RRR 102.7 FM), plus her triple j Mix Up set.</p>
